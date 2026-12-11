@@ -58,7 +58,7 @@ const (
 	// MinAmount is the smallest plan amount, 0.1 GNOT. A Pull uses about
 	// 8-9M gas on a local chain, and the chain charges the whole fee the
 	// signer sets, not the gas used: the pages set 20,000 ugnot for 20M gas
-	// wanted (Onyx's minimum price of 1 ugnot per 1,000 gas). At 0.1 GNOT that
+	// wanted (gnoland-1's minimum price of 1 ugnot per 1,000 gas). At 0.1 GNOT that
 	// fee is already a fifth of the payment; below it, fees would dominate.
 	MinAmount int64 = 100_000
 	// MaxAmount is 1,000,000 GNOT per period: far above any real plan, and
@@ -81,12 +81,12 @@ const (
 	// FeeAllowance is what the pages add to the session's spend limit for
 	// fees and storage (0.1 GNOT). The chain accepts a fee when fee / gas
 	// wanted is at least the current gas price (1 ugnot per 1,000 gas on
-	// Onyx, raised by the chain when blocks are full), and counts the Pull's
+	// gnoland-1, raised by the chain when blocks are full), and counts the Pull's
 	// storage deposit against the same limit. With the pages' 20M gas wanted
 	// the minimum fee is 20,000 ugnot. A Pull creates no object: a first
 	// payment adds at most 78 bytes measured (7,800 ugnot at 100 ugnot per
 	// byte), later ones nothing. So the worst pull costs about 28,000 ugnot
-	// and the allowance covers a gas price up to about 4.5x Onyx's current
+	// and the allowance covers a gas price up to about 4.5x gnoland-1's current
 	// one (docs/design.md, "Pull's budget").
 	FeeAllowance int64 = 100_000
 	// MaxTitleLen is the longest plan title, in characters.

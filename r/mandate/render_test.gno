@@ -8,7 +8,7 @@ import (
 	"gno.land/p/nt/uassert/v0"
 )
 
-const base = "/r/mandate_dev/mandate"
+const base = "/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate"
 
 func has(t *testing.T, page, want, what string) {
 	t.Helper()
@@ -60,25 +60,25 @@ func TestRenderEmpty(cur realm, t *testing.T) {
 func TestRenderHelp(cur realm, t *testing.T) {
 	resetState()
 	h := renders(t, "help")
-	net := "-broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443"
-	has(t, h, "gnokey maketx call -pkgpath gno.land/r/mandate_dev/mandate -func Offer -args \"TITLE\" -args 1000000 -args 604800 -gas-fee 100000ugnot -gas-wanted 60000000 "+net+" YOUR_KEY", "offer command")
+	net := "-broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443"
+	has(t, h, "gnokey maketx call -pkgpath gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate -func Offer -args \"TITLE\" -args 1000000 -args 604800 -gas-fee 100000ugnot -gas-wanted 60000000 "+net+" YOUR_KEY", "offer command")
 	has(t, h, "the joiner included, are refused", "format characters explained")
 	has(t, h, "-func SetCollectorKey -args GPUB_OF_COLLECTOR_KEY", "collector key command")
 	has(t, h, "-func Pull -send AMOUNTugnot -master SUPPORTER_ADDRESS -gas-fee 20000ugnot -gas-wanted 20000000 "+net+" COLLECTOR_KEY", "pull command")
-	has(t, h, "gnokey maketx session create -pubkey COLLECTOR_GPUB -allow-paths vm/exec:gno.land/r/mandate_dev/mandate -spend-limit PRICE_PLUS_100000ugnot -spend-period PERIOD_SECONDS -expires-at UNIX_TIME", "session command")
+	has(t, h, "gnokey maketx session create -pubkey COLLECTOR_GPUB -allow-paths vm/exec:gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate -spend-limit PRICE_PLUS_100000ugnot -spend-period PERIOD_SECONDS -expires-at UNIX_TIME", "session command")
 	has(t, h, "gnokey maketx session revoke -pubkey COLLECTOR_GPUB", "revoke")
 	has(t, h, "-func Cancel -args YOUR_ADDRESS -args COLLECTOR_ADDRESS", "cancel")
-	has(t, h, "gnokey query auth/accounts/PAYER/session/COLLECTOR_ADDRESS -remote https://rpc.onyx.testnets.gno.land:443", "session check")
+	has(t, h, "gnokey query auth/accounts/PAYER/session/COLLECTOR_ADDRESS -remote https://rpc.gno.land:443", "session check")
 	has(t, h, "PaidThrough(address(\"PAYER\"), PLAN_ID)", "qeval check")
 	hasNot(t, h, "127.0.0.1", "no local node")
 	hasNot(t, h, "-chainid dev", "no dev chain")
-	// Every gnokey line that talks to a node names onyx-1 or the Onyx RPC.
+	// Every gnokey line that talks to a node names gnoland-1 or the mainnet RPC.
 	for _, line := range strings.Split(h, "\n") {
 		if strings.HasPrefix(line, "gnokey maketx") {
 			has(t, line, net, "pinned: "+line)
 		}
 		if strings.HasPrefix(line, "gnokey query") {
-			has(t, line, "-remote https://rpc.onyx.testnets.gno.land:443", "pinned: "+line)
+			has(t, line, "-remote https://rpc.gno.land:443", "pinned: "+line)
 		}
 	}
 }
@@ -106,8 +106,8 @@ func TestRenderPages(cur realm, t *testing.T) {
 
 	pp = renders(t, "plan/1")
 	exp := itoa(now() + 365*day)
-	has(t, pp, "gnokey maketx session create -pubkey "+gpubA+" -allow-paths vm/exec:gno.land/r/mandate_dev/mandate -spend-limit 1100000ugnot -spend-period 604800 -expires-at "+exp+" -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 YOUR_KEY", "session create")
-	has(t, pp, "gnokey maketx call -pkgpath gno.land/r/mandate_dev/mandate -func Subscribe -args 1 -args "+sessA.String()+" -args "+exp+" -gas-fee 100000ugnot", "subscribe command")
+	has(t, pp, "gnokey maketx session create -pubkey "+gpubA+" -allow-paths vm/exec:gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate -spend-limit 1100000ugnot -spend-period 604800 -expires-at "+exp+" -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 YOUR_KEY", "session create")
+	has(t, pp, "gnokey maketx call -pkgpath gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate -func Subscribe -args 1 -args "+sessA.String()+" -args "+exp+" -gas-fee 100000ugnot", "subscribe command")
 	has(t, pp, "at most 1.1 GNOT every week", "cap in words")
 	has(t, pp, "1 payment in the current period", "paid count")
 	has(t, pp, "0 active mandates have not paid yet", "unpaid count")
@@ -120,7 +120,7 @@ func TestRenderPages(cur realm, t *testing.T) {
 	pr := renders(t, "payer/"+payer.String())
 	has(t, pr, "## Mandate 1: [plan #1 Weekly coffee]("+base+":plan/1)", "mandate heading")
 	has(t, pr, "Status here: **active**", "status")
-	has(t, pr, "gnokey maketx session revoke -pubkey "+gpubA+" -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 YOUR_KEY", "revoke command")
+	has(t, pr, "gnokey maketx session revoke -pubkey "+gpubA+" -gas-fee 100000ugnot -gas-wanted 60000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 YOUR_KEY", "revoke command")
 	has(t, pr, "-func Cancel -args "+payer.String()+" -args "+sessA.String()+" -gas-fee", "cancel command")
 	has(t, pr, "Payments: 1, 1 GNOT in total", "payer totals")
 	// Unknown session public key: show how to find it.
@@ -128,7 +128,7 @@ func TestRenderPages(cur realm, t *testing.T) {
 	subscribe(cur, payer2, demo, sessA, now()+day)
 	p2 := renders(t, "payer/"+payer2.String())
 	has(t, p2, "Status here: **cancelled**", "cancelled mandate")
-	has(t, p2, "gnokey query auth/accounts/"+payer2.String()+"/sessions -remote https://rpc.onyx.testnets.gno.land:443", "list sessions")
+	has(t, p2, "gnokey query auth/accounts/"+payer2.String()+"/sessions -remote https://rpc.gno.land:443", "list sessions")
 
 	pe := renders(t, "payee/"+payee.String())
 	has(t, pe, "| 2 | 1 | 1 GNOT |", "payee totals")
@@ -198,7 +198,7 @@ func TestRenderInjection(cur realm, t *testing.T) {
 // stripKnown removes escaped "<" and the realm's own placeholders in code
 // spans, so any "<" left would come from a title.
 func stripKnown(pg string) string {
-	for _, k := range []string{`\<`, "`/r/mandate_dev/mandate:payer/<your address>`", "`gnokey maketx session revoke -pubkey <its gpub1 key> ... YOUR_KEY`"} {
+	for _, k := range []string{`\<`, "`/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate:payer/<your address>`", "`gnokey maketx session revoke -pubkey <its gpub1 key> ... YOUR_KEY`"} {
 		pg = strings.ReplaceAll(pg, k, "")
 	}
 	return pg

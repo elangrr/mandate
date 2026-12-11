@@ -12,16 +12,16 @@ const SourceRepo = "https://github.com/elangrr/mandate"
 
 // Network the copy-ready commands are pinned to.
 const (
-	ChainID = "onyx-1"
-	Remote  = "https://rpc.onyx.testnets.gno.land:443"
+	ChainID = "gnoland-1"
+	Remote  = "https://rpc.gno.land:443"
 )
 
 // Gas settings used in the commands. The chain charges the whole fee set,
 // whatever gas is used, and accepts it when fee / gas wanted is at least
-// the current gas price (1 ugnot per 1,000 gas on Onyx). Measured on a local
-// chain: Offer and Subscribe use 7M to 10M gas, Pull 8M to 9M. Reads on
-// Onyx cost more per object (the chain prices a read by its store's depth,
-// and Onyx's store is far larger), so gas wanted keeps about 2x headroom.
+// the current gas price (1 ugnot per 1,000 gas on gnoland-1). Measured on a
+// local chain: Offer and Subscribe use 7M to 10M gas, Pull 8M to 9M. Reads on
+// a live network cost more per object (the chain prices a read by its store's
+// depth, and a live store is far larger), so gas wanted keeps about 2x headroom.
 // The Pull fee counts against the session's spend limit (see FeeAllowance).
 const (
 	callGas = "-gas-fee 100000ugnot -gas-wanted 60000000"
@@ -327,7 +327,7 @@ func renderPayee(payee address, page int) string {
 func renderHelp() string {
 	var b strings.Builder
 	b.WriteString("# How to use Mandate\n\n")
-	b.WriteString("Every command is for the **" + ChainID + "** test network and uses test GNOT. Replace the words in capitals. ")
+	b.WriteString("Every command is for Gno.land mainnet (**" + ChainID + "**) and uses GNOT. Replace the words in capitals. ")
 	b.WriteString("Amounts are in ugnot (1 GNOT = 1,000,000 ugnot); periods and times are in seconds and unix seconds.\n\n")
 
 	b.WriteString("## For creators\n\n")
