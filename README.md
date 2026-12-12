@@ -4,13 +4,19 @@ Say you write a newsletter about Gno development and you want 1 GNOT a month fro
 
 Mandate gives you subscriptions for that case, as direct debit on native GNOT. The reader (a *supporter*, in Mandate's words) signs one permission from their own wallet: *at most X GNOT every period, through this realm only, until I cancel or it expires*. You, the *creator*, run a small collector that takes each payment when it is due. The realm checks who, how much and when, and forwards the coins to you in the same transaction. It keeps nothing.
 
-It is built on the session keys that came with Gno.land v1.8.0, and it is live on the Onyx test network. Everything here uses test GNOT only.
+It is built on the session keys that came with Gno.land v1.8.0. It is deployed on Gno.land mainnet (`gnoland-1`) and live on the Onyx test network (`onyx-1`, test GNOT only).
 
 ![Plan #1 on the live site: price, cap bar, payment counts and plan terms](docs/img/plan-1.png)
 
 Nothing takes a payment by itself: each payment is taken only when the creator's collector runs. So a creator runs the collector on a schedule (cron), at least once per period of their shortest plan. The site's collector guide, [`#/collector`](https://elangrr.github.io/mandate/#/collector), shows the cron lines.
 
 If you have two minutes: open [the site](https://elangrr.github.io/mandate/), read [the two real runs](#two-real-runs) and [why it needs Gno.land](#why-it-needs-gnoland), then [try it](#try-it). For the detail, see [how it works](#how-it-works), [the honest limits](#the-honest-limits), [what subscribing costs](#what-subscribing-costs), [the command line and the realm API](#using-it-from-the-command-line), and [the tests](#tests).
+
+## Mainnet
+
+- The mainnet site: [elangrr.github.io/mandate/mainnet/](https://elangrr.github.io/mandate/mainnet/) (real GNOT on `gnoland-1`).
+- The mainnet realm on gnoweb: [`gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate`](https://gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate).
+- Submitted to `gnoland-1` on 2026-12-12 in block 2231071 (from the `mainnet` branch).
 
 ## Live on Onyx
 
