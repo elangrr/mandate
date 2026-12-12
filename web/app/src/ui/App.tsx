@@ -240,7 +240,7 @@ function Shell() {
           <div className="top-tools">
             <span className="net">
               <span className="status-dot status-dot-accent" aria-hidden="true" />
-              {config.networkName} · test GNOT
+              {config.isTestnet ? `${config.networkName} · test GNOT` : config.networkName}
             </span>
             <ThemeButton />
             <WalletButton />
@@ -266,7 +266,9 @@ function Shell() {
           <div className="foot-row">
             <p className="foot-note">
               <span className="status-dot status-dot-signal" aria-hidden="true" />
-              Mandate runs on the {config.networkName} with test GNOT. Nothing here is real money.
+              {config.isTestnet
+                ? `Mandate runs on the ${config.networkName} with test GNOT. Nothing here is real money.`
+                : `Mandate runs on ${config.networkName} with real GNOT. Payments move real funds from your wallet.`}
             </p>
             <p className="foot-links">
               <a href={config.sourceUrl} target="_blank" rel="noreferrer noopener" className="ext">

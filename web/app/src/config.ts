@@ -9,8 +9,16 @@ function env(name: string, fallback: string): string {
   return v && v.trim() !== "" ? v.trim() : fallback;
 }
 
+function envAllowEmpty(name: string, fallback: string): string {
+  const v = (import.meta.env as Record<string, string | undefined>)[name];
+  return v !== undefined ? v.trim() : fallback;
+}
+
+const chainId = env("VITE_CHAIN_ID", defaults.VITE_CHAIN_ID);
+
 export const config = {
-  chainId: env("VITE_CHAIN_ID", defaults.VITE_CHAIN_ID),
+  chainId,
+  isTestnet: chainId !== "gnoland-1",
   networkName: env("VITE_NETWORK_NAME", defaults.VITE_NETWORK_NAME),
   rpcUrl: env("VITE_RPC_URL", defaults.VITE_RPC_URL),
   realmPath: env("VITE_REALM_PATH", "gno.land/r/g1llc3lq3zmjtjdk29dk52munrzxt5ne746cl7r8/mandate"),
@@ -19,7 +27,7 @@ export const config = {
   explorerAccountUrl: env("VITE_EXPLORER_ACCOUNT_URL", "https://gnoscan.io/account/{address}?chainId=onyx-1"),
   sourceUrl: env("VITE_SOURCE_URL", "https://github.com/elangrr/mandate"),
   /** The network's package-approval status page ({path} = package path); "" if none. */
-  pkgStatusUrl: env("VITE_PKG_STATUS_URL", "https://gpas.onyx.testnets.gno.land/?path={path}"),
+  pkgStatusUrl: envAllowEmpty("VITE_PKG_STATUS_URL", "https://gpas.onyx.testnets.gno.land/?path={path}"),
   /** "coingecko" (default) or "off"; VITE_GNOT_USD fixes the price instead. */
   gnotUsdSource: env("VITE_GNOT_USD_SOURCE", "coingecko").toLowerCase(),
   gnotUsdManual: env("VITE_GNOT_USD", ""),

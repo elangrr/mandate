@@ -145,9 +145,15 @@ function Limits() {
         <li>
           <strong>Stop any time.</strong> Revoking the permission in your wallet stops every payment at once; cancelling here ends the mandate.
         </li>
-        <li>
-          <strong>Test GNOT.</strong> This runs on the {config.networkName}. Dollar figures show what the same amount of real GNOT is worth today.
-        </li>
+        {config.isTestnet ? (
+          <li>
+            <strong>Test GNOT.</strong> This runs on the {config.networkName}. Dollar figures show what the same amount of real GNOT is worth today.
+          </li>
+        ) : (
+          <li>
+            <strong>Real GNOT.</strong> This runs on {config.networkName}. Payments use real GNOT from your wallet, and dollar figures are approximate.
+          </li>
+        )}
       </ul>
     </section>
   );

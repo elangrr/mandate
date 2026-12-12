@@ -61,7 +61,10 @@ function when(ms: number): string {
 
 export function priceNote(p: GnotPrice): string {
   const from = p.source === "set by hand" ? "set by hand" : `${p.source}, fetched ${when(p.fetchedAt)}`;
-  return `At the current mainnet GNOT price (${formatPrice(p.usd)} per GNOT, ${from}). Test GNOT has no real value.`;
+  if (config.isTestnet) {
+    return `At the current mainnet GNOT price (${formatPrice(p.usd)} per GNOT, ${from}). Test GNOT has no real value.`;
+  }
+  return `At the current GNOT price (${formatPrice(p.usd)} per GNOT, ${from}).`;
 }
 
 /**
@@ -79,7 +82,7 @@ export function Usd({ ugnot, block = false, paren = false }: { ugnot: bigint | n
     <span className={block ? "usd usd-block" : "usd"} title={note} data-usd>
       {!block && !paren && <span aria-hidden="true"> · </span>}
       {paren ? ` (${text})` : text}
-      <span className="sr-only"> (approximate, at the mainnet GNOT price)</span>
+      <span className="sr-only">{config.isTestnet ? " (approximate, at the mainnet GNOT price)" : " (approximate)"}</span>
     </span>
   );
 }
